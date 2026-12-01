@@ -73,8 +73,19 @@ def best_split(features, labels, feature_indices):
                 threshold = th 
     return {'feature_index': feature_index, 'threshold': threshold, 'score': score}
 
-# Step 5 - should_stop (not yet solved)
-# TODO: implement
+# Step 5 - should_stop
+def should_stop(labels, depth, max_depth, min_samples_split):
+    """Return True if this node should become a leaf instead of splitting further."""
+    # TODO: decide whether to stop growing based on purity, depth, and size...
+    n = len(labels)
+    if max_depth is None:
+        max_depth = np.inf
+    if n < min_samples_split or depth >= max_depth:
+        return True 
+    unique_val = np.unique(labels)
+    if len(unique_val) <= 1:
+        return True 
+    return False
 
 # Step 6 - leaf_prediction (not yet solved)
 # TODO: implement
