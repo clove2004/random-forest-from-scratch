@@ -182,8 +182,13 @@ def combine_predictions(tree_predictions):
         ans[j] = unique_val[np.argmax(counts)]
     return ans
 
-# Step 14 - predict_forest (not yet solved)
-# TODO: implement
+# Step 14 - predict_forest
+def predict_forest(forest, features):
+    # TODO: predict classes for a dataset using the whole trained forest.
+    tree_predictions = []
+    for dic in forest:
+        tree_predictions.append(predict_tree(dic['tree'], features))
+    return combine_predictions(tree_predictions)
 
 # Step 15 - accuracy (not yet solved)
 # TODO: implement
