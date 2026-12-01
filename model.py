@@ -153,8 +153,22 @@ def feature_subset(num_features, num_to_pick, rng):
     ans = rng.choice(num_features, size=num_to_pick, replace=False)
     return np.asarray(ans, dtype=int)
 
-# Step 12 - train_forest (not yet solved)
-# TODO: implement
+# Step 12 - train_forest
+import numpy as np
+
+def train_forest(features, labels, num_trees=10, max_depth=10, min_samples_split=2, num_features_per_split=None, random_state=0):
+    # TODO: grow num_trees decision trees on bootstrap samples with random feature subsets.
+    rng = np.random.default_rng(random_state)
+    n, d = features.shape
+    if num_features_per_split is None:
+        num_features_per_split = int(max(1, np.round(np.sqrt(d))))
+    ans = []
+    for _ in range (num_trees):
+        features_c, labels_c = bootstrap_sample(features, labels, rng)
+        feature_subsets = feature_subset(d, num_features_per_split, rng)
+        tree = build_tree(features_c, labels_c, max_depth, min_samples_split, feature_subsets, depth=0)
+        ans.append({'tree': tree, 'feature_indices': feature_subsets})
+    return ans
 
 # Step 13 - combine_predictions (not yet solved)
 # TODO: implement
