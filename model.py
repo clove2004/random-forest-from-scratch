@@ -38,8 +38,17 @@ def split_dataset(features, labels, feature_index, threshold):
     right_labels = np.asarray(right_labels)
     return left_features, left_labels, right_features, right_labels
 
-# Step 3 - split_score (not yet solved)
-# TODO: implement
+# Step 3 - split_score
+def split_score(parent_labels, left_labels, right_labels):
+    # TODO: return a score where higher means the children are purer than the parent.
+    n_par, n_left, n_right = len(parent_labels), len(left_labels), len(right_labels)
+    if n_par == 0 or n_left == 0 or n_right == 0:
+        return 0.0
+    score_par = impurity(parent_labels)
+    score_left = impurity(left_labels)
+    score_right = impurity(right_labels)
+    gain = score_par - (n_left/n_par)*score_left - (n_right/n_par)*score_right
+    return gain
 
 # Step 4 - best_split (not yet solved)
 # TODO: implement
