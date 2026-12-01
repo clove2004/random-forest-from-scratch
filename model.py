@@ -17,8 +17,26 @@ def impurity(labels):
     entropy = - np.sum(p * np.log(p))
     return float(entropy)
 
-# Step 2 - split_dataset (not yet solved)
-# TODO: implement
+# Step 2 - split_dataset
+import numpy as np
+
+def split_dataset(features, labels, feature_index, threshold):
+    # TODO: partition rows into left (feature <= threshold) and right (feature > threshold)
+    left_features, left_labels = [], []
+    right_features, right_labels = [], []
+    n_samples = features.shape[0]
+    for i in range (n_samples):
+        if features[i][feature_index] <= threshold:
+            left_features.append(features[i])
+            left_labels.append(labels[i])
+        else:
+            right_features.append(features[i])
+            right_labels.append(labels[i])
+    left_features = np.asarray(left_features)
+    left_labels = np.asarray(left_labels)
+    right_features = np.asarray(right_features)
+    right_labels = np.asarray(right_labels)
+    return left_features, left_labels, right_features, right_labels
 
 # Step 3 - split_score (not yet solved)
 # TODO: implement
