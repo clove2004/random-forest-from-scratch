@@ -94,8 +94,24 @@ def leaf_prediction(labels):
     unique_val, counts = np.unique(labels, return_counts = True)
     return int(unique_val[np.argmax(counts)])
 
-# Step 7 - build_tree (not yet solved)
-# TODO: implement
+# Step 7 - build_tree
+def build_tree(features, labels, max_depth=10, min_samples_split=2, feature_subset=None, depth=0):
+    # TODO: recursively grow a decision tree, returning a nested dict of leaf/internal nodes.
+    if should_stop(labels, depth, max_depth, min_samples_split):
+        return {'leaf':True, 'prediction': leaf_prediction(labels)}
+    n_features = features.shape[1]
+    if feature_subset is None:
+        feature_subset = [i for i in range (n_features)]
+    best_splits = best_split(features, labels, feature_subset)
+    if best_splits['feature_index'] is None:
+        return {'leaf': True, 'prediction': leaf_prediction(labels)}
+        
+    left_features, left_labels, right_features, right_labels = split_dataset(features, labels, best_splits['feature_index'], best_splits['threshold'])
+    return {'leaf': False, 
+            'feature_index': best_splits['feature_index'],
+            'threshold': best_splits['threshold'],
+            'left': build_tree(left_features, left_labels, max_depth, min_samples_split, feature_subset, depth + 1),
+            'right': build_tree(right_features, right_labels, max_depth, min_samples_split, feature_subset, depth + 1)}
 
 # Step 8 - predict_example_tree (not yet solved)
 # TODO: implement
