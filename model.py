@@ -190,6 +190,11 @@ def predict_forest(forest, features):
         tree_predictions.append(predict_tree(dic['tree'], features))
     return combine_predictions(tree_predictions)
 
-# Step 15 - accuracy (not yet solved)
-# TODO: implement
+# Step 15 - accuracy
+def accuracy(predictions, labels):
+    # TODO: compute the fraction of entries where predictions equals labels
+    predictions = np.asarray(predictions)
+    labels = np.asarray(labels)
+    c = np.where(predictions == labels, 1, 0)
+    return np.mean(c)
 
