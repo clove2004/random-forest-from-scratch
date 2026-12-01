@@ -50,8 +50,28 @@ def split_score(parent_labels, left_labels, right_labels):
     gain = score_par - (n_left/n_par)*score_left - (n_right/n_par)*score_right
     return gain
 
-# Step 4 - best_split (not yet solved)
-# TODO: implement
+# Step 4 - best_split
+import numpy as np
+
+def best_split(features, labels, feature_indices):
+    # TODO: search feature_indices for the (feature, threshold) that best improves purity.
+    feature_index, threshold, score = -1, -1, -1e10
+    for indices in feature_indices:
+        cur = np.unique(features[:, indices])
+        check_threshold = []
+        if len(cur) == 1:
+            check_threshold.append(cur[0])
+        n = len(cur)
+        for i in range (1, n):
+            check_threshold.append((cur[i] + cur[i - 1])/2)
+        for th in check_threshold:
+            _, left_labels, _, right_labels = split_dataset(features, labels, indices, th)
+            cur_score = split_score(labels, left_labels, right_labels)
+            if score < cur_score:
+                score = cur_score
+                feature_index = indices
+                threshold = th 
+    return {'feature_index': feature_index, 'threshold': threshold, 'score': score}
 
 # Step 5 - should_stop (not yet solved)
 # TODO: implement
