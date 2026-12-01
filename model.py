@@ -55,7 +55,7 @@ import numpy as np
 
 def best_split(features, labels, feature_indices):
     # TODO: search feature_indices for the (feature, threshold) that best improves purity.
-    feature_index, threshold, score = -1, -1, -1e10
+    feature_index, threshold, score = None, None, 0.0
     for indices in feature_indices:
         cur = np.unique(features[:, indices])
         check_threshold = []
