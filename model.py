@@ -138,8 +138,12 @@ def predict_tree(tree, features):
         predictans[i] = predict_example_tree(tree, features[i])
     return predictans
 
-# Step 10 - bootstrap_sample (not yet solved)
-# TODO: implement
+# Step 10 - bootstrap_sample
+def bootstrap_sample(features, labels, rng):
+    # TODO: draw a bootstrap sample of rows (with replacement) using rng.
+    n_samples = features.shape[0]
+    indices = rng.choice(n_samples, size=n_samples, replace=True)
+    return features[indices], labels[indices]
 
 # Step 11 - feature_subset (not yet solved)
 # TODO: implement
